@@ -1,0 +1,326 @@
+\documentclass[a4paper]{report}
+\usepackage{graphicx}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage[utf8]{vietnam}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{adjustbox}
+\usepackage{titlesec}
+\usepackage{indentfirst}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage[nottoc]{tocbibind}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{physics} % Thêm gói này để gõ ký hiệu lượng tử: \ket{}, \bra{}
+\usetikzlibrary{calc} 
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{calc}
+\usepackage{algpseudocode}
+\usepackage{algorithm}
+\usepackage{float}
+\usepackage{cite}
+
+% Cấu hình hiển thị code
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codeblue}{rgb}{0,0,0.6}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegray},
+    keywordstyle=\color{codeblue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codegreen},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\lstset{style=mystyle}
+
+% Format tiêu đề chương
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries}{}{0pt}{\Huge}
+\titlespacing{\chapter}{0pt}{-50pt}{20pt}
+
+\begin{document}
+
+% --- TRANG BÌA ---
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+    \draw[line width=2pt]
+    ($(current page.north west) + (2cm, -2cm)$) rectangle
+    ($(current page.south east) + (-2cm, 2cm)$);
+\end{tikzpicture}
+
+\centering
+
+\textsc{\LARGE ĐẠI HỌC QUỐC GIA TP.HCM}\\[0.5cm]
+\textsc{\Large TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN}\\[0.5cm]
+\textsc{\Large KHOA CÔNG NGHỆ THÔNG TIN}\\[0.8cm]
+
+% Chỗ này bạn thay bằng tên file logo của trường nếu có, tạm thời mình comment lại
+\includegraphics[scale=.30]{logo.png}\\[0.8cm] 
+
+\vspace{2cm}
+
+\begin{center}
+    \Large \textbf{BÁO CÁO BÀI TẬP 3}\\[0.5em]
+    \Large \textbf{Môn học: Nhập môn Tính toán Lượng tử}\\[0.3em]
+    \large (Kì 1 2025-2026)
+\end{center}
+
+\vspace{3cm}
+
+\begin{minipage}[t]{0.45\textwidth}
+\begin{flushleft} \large
+\textbf{Sinh viên thực hiện:}\\
+Đào Sỹ Duy Minh - 23122041\\
+\end{flushleft}
+\end{minipage}
+~
+\begin{minipage}[t]{0.45\textwidth}
+\begin{flushright} \large
+\textbf{Giảng viên:} \\
+Thầy Vũ Quốc Hoàng\\
+Thầy Nguyễn Ngọc Toàn
+\end{flushright}
+\end{minipage}\\[3cm]
+
+{\large Tp. Hồ Chí Minh, tháng 12 năm 2025}\\[1cm]
+\vfill
+\end{titlepage}
+% ------------------
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Báo cáo Bài tập 3}
+\fancyhead[R]{Đào Sỹ Duy Minh - 23122041}
+\fancyfoot[C]{\thepage}
+
+\chapter*{Bài Làm Chi Tiết}
+
+\section*{Câu 1: Cổng Hadamard và Cơ sở tính toán}
+\textbf{Đề bài:} Cho biết đầu ra của mạch chứa cổng Hadamard (H) khi đầu vào là các trạng thái của cơ sở tính toán. Kiểm tra kết quả trên Qiskit.
+
+\subsection*{Lời giải lý thuyết}
+Cổng Hadamard ($H$) tác động lên các trạng thái cơ sở tính toán ($\ket{0}, \ket{1}$) như sau:
+\begin{align*}
+    H\ket{0} &= \frac{1}{\sqrt{2}}(\ket{0} + \ket{1}) = \ket{+} \\
+    H\ket{1} &= \frac{1}{\sqrt{2}}(\ket{0} - \ket{1}) = \ket{-}
+\end{align*}
+
+\subsection*{Kiểm tra trên Qiskit}
+\begin{lstlisting}[language=Python, caption=Mã nguồn kiểm tra cổng H]
+from qiskit import QuantumCircuit
+from qiskit.quantum_info import Statevector
+
+# Truong hop dau vao |0>
+qc0 = QuantumCircuit(1)
+qc0.h(0) # Apply H gate
+state0 = Statevector.from_instruction(qc0)
+print("Output for input |0>:", state0.draw('latex_source'))
+
+# Truong hop dau vao |1>
+qc1 = QuantumCircuit(1)
+qc1.x(0) # Prepare |1>
+qc1.h(0) # Apply H gate
+state1 = Statevector.from_instruction(qc1)
+print("Output for input |1>:", state1.draw('latex_source'))
+\end{lstlisting}
+
+\section*{Câu 2: Hàm logic và Mạch lượng tử}
+\textbf{Đề bài:} Cho phép toán logic $f:\mathbb{B}^{3}\rightarrow\mathbb{B}^{3}$ biến 3 bit đầu vào ABC thành 3 bit đầu ra DEF.
+
+\subsection*{(a) Chứng minh f khả nghịch}
+Dựa trên bảng chân trị (đã khôi phục từ đề bài), ta có ánh xạ $ABC \to DEF$:
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+A & B & C & D & E & F \\ \hline
+0 & 0 & 0 & 1 & 0 & 0 \\ \hline
+0 & 0 & 1 & 1 & 0 & 1 \\ \hline
+0 & 1 & 0 & 1 & 1 & 0 \\ \hline
+0 & 1 & 1 & 1 & 1 & 1 \\ \hline
+1 & 0 & 0 & 0 & 1 & 0 \\ \hline
+1 & 0 & 1 & 0 & 0 & 1 \\ \hline
+1 & 1 & 0 & 0 & 1 & 1 \\ \hline
+1 & 1 & 1 & 0 & 0 & 0 \\ \hline
+\end{tabular}
+\caption{Bảng chân trị của hàm f}
+\end{table}
+
+\textbf{Nhận xét:} Một hàm logic là khả nghịch nếu nó là một song ánh (bijective), tức là mỗi đầu vào ánh xạ duy nhất đến một đầu ra và ngược lại (các hàng đầu ra không trùng nhau). Nhìn vào bảng trên, nếu tất cả các bộ $DEF$ là duy nhất (là một hoán vị của các chuỗi bit 3-bit), thì hàm $f$ khả nghịch.
+
+\subsection*{(b) Thiết kế mạch logic}
+Ta phân tích hàm Boolean cho từng bit đầu ra dựa trên bảng chân trị:
+\begin{itemize}
+    \item $D = 1$ khi $A=0$, $D=0$ khi $A=1$. Vậy $D = \overline{A}$.
+    \item $E$:
+    \begin{itemize}
+        \item Khi $A=0$: $E=0$ (tại 000, 001), $E=1$ (tại 010, 011). $\Rightarrow E=B$.
+        \item Khi $A=1$: $E=1$ (tại 100, 110), $E=0$ (tại 101, 111). $\Rightarrow E=\overline{C}$.
+    \end{itemize}
+    Vậy $E = \overline{A}B + A\overline{C}$.
+    \item $F$:
+    \begin{itemize}
+        \item Khi $A=0$: $F=0$ (tại 000, 010), $F=1$ (tại 001, 011). $\Rightarrow F=C$.
+        \item Khi $A=1$: $F=0$ (tại 100, 111), $F=1$ (tại 101, 110). $\Rightarrow F = B \oplus C$.
+    \end{itemize}
+    Vậy $F = \overline{A}C + A(B \oplus C)$.
+\end{itemize}
+
+\subsection*{(c) Chuyển thành mạch lượng tử}
+Để cài đặt hàm $f$ khả nghịch trên mạch lượng tử với 3 qubit vào và 3 qubit ra (in-place) mà không dùng qubit phụ, ta sử dụng các cổng điều khiển.
+\begin{itemize}
+    \item Khi $A=0$: $D=1$ (cần đảo A cuối cùng), $E=B, F=C$ (giữ nguyên).
+    \item Khi $A=1$: $E=\overline{C}, F=B \oplus C$.
+\end{itemize}
+Mạch đề xuất:
+\begin{enumerate}
+    \item Thực hiện biến đổi cho trường hợp $A=1$:
+    \begin{itemize}
+        \item Cổng $CCNOT(A, B, C)$ (đảo C nếu A=1, B=1).
+        \item Cổng $CCNOT(A, C, B)$ (đảo B nếu A=1, C=1).
+        \item Cổng $CNOT(A, B)$ (đảo B nếu A=1).
+    \end{itemize}
+    \item Thực hiện biến đổi cho D: Cổng $X(A)$.
+\end{enumerate}
+(Xem chi tiết cài đặt và kiểm tra trong Jupyter Notebook).
+
+\subsection*{(d) Kết quả chạy mạch với trạng thái $\ket{\psi}$}
+Trạng thái đầu vào:
+$$ |\psi\rangle=\frac{1}{\sqrt{3}}(|000\rangle+|100\rangle+|111\rangle) $$
+Do mạch thực hiện hàm $f$, trạng thái đầu ra sẽ là:
+$$ |\psi_{out}\rangle = U_f|\psi\rangle = \frac{1}{\sqrt{3}}(f(000) + f(100) + f(111)) $$
+Tra bảng chân trị ở câu (a) để thay thế các giá trị $f(x)$.
+
+\section*{Câu 3: Sao chép trạng thái Bell $\ket{\Phi^+}$}
+\textbf{Lưu ý:} Định lý "No-Cloning" phát biểu rằng ta không thể sao chép một trạng thái lượng tử \textit{bất kỳ chưa biết}. Tuy nhiên, đề bài yêu cầu "tạo ra" hoặc "sao chép" trạng thái cụ thể $\ket{\Phi^+}$. Điều này thường được hiểu là thiết kế mạch để chuẩn bị trạng thái này.
+
+Trạng thái Bell $\ket{\Phi^+} = \frac{1}{\sqrt{2}}(\ket{00} + \ket{11})$.
+Mạch tạo trạng thái này từ đầu vào $\ket{00}$:
+1. Cổng Hadamard lên qubit 1: $\xrightarrow{} \frac{1}{\sqrt{2}}(\ket{0} + \ket{1})\ket{0}$
+2. Cổng CNOT (control=q1, target=q2): $\xrightarrow{} \frac{1}{\sqrt{2}}(\ket{00} + \ket{11})$
+
+\begin{lstlisting}[language=Python]
+# Kiem tra tren Qiskit
+qc = QuantumCircuit(2)
+qc.h(0)
+qc.cx(0, 1)
+# Ket qua la Statevector cua phien ban |Phi+>
+\end{lstlisting}
+
+\section*{Câu 4: Mã đậm đặc và Dịch chuyển lượng tử với $\ket{\Phi^-}$}
+Trạng thái chia sẻ là $\ket{\Phi^-} = \frac{1}{\sqrt{2}}(\ket{00} - \ket{11})$.
+Ta biết rằng $\ket{\Phi^-} = (Z \otimes I)\ket{\Phi^+}$ (tác động cổng Z lên qubit đầu tiên của trạng thái Phi cộng).
+
+\subsection*{(a) Mã đậm đặc (Superdense Coding)}
+Thông thường Alice dùng $\ket{\Phi^+}$. Để gửi 2 bit cổ điển $b_1b_0$:
+\begin{itemize}
+    \item Nếu dùng $\ket{\Phi^+}$: Alice áp dụng $I, X, Z, ZX$.
+    \item Nếu dùng $\ket{\Phi^-}$:
+    \begin{itemize}
+        \item Alice muốn gửi '00': Cần tạo ra $\ket{\Phi^+} \to$ Áp dụng $Z$ lên qubit của mình (vì $Z\ket{\Phi^-} = \ket{\Phi^+}$).
+        \item Alice muốn gửi '01' (gửi $\ket{\Psi^+}$): Cần áp dụng $X$. $X\ket{\Phi^-} = -\ket{\Psi^-}$. (Cần điều chỉnh pha).
+    \end{itemize}
+\end{itemize}
+\textbf{Giải pháp đơn giản:} Bob áp dụng cổng $Z$ lên qubit của mình ngay khi nhận được (hoặc trước khi bắt đầu giao thức). Khi đó hệ thống quay về trạng thái $\ket{\Phi^+}$ chuẩn và giao thức diễn ra bình thường.
+
+\subsection*{(b) Dịch chuyển lượng tử (Teleportation)}
+Tương tự, $\ket{\Phi^-}$ chỉ sai khác một pha tương đối (dấu trừ) so với kênh chuẩn. Khi Bob thực hiện các phép sửa lỗi (correction) dựa trên kết quả đo của Alice:
+\begin{itemize}
+    \item Nếu dùng kênh $\ket{\Phi^-}$, Bob cần thay đổi bảng sửa lỗi của mình. Cụ thể, nếu Alice đo được kết quả tương ứng với việc trạng thái bị dịch chuyển bởi $Z$, thì do kênh có sẵn một $Z$ (trong $\ket{\Phi^-}$), hai cổng $Z$ sẽ triệt tiêu nhau hoặc cộng dồn. Bob cần điều chỉnh cổng $X, Z$ tương ứng.
+\end{itemize}
+
+\section*{Câu 5: Oracle cho hàm $f(x,y) = x \oplus y$}
+Hàm XOR (parity): $f(0,0)=0, f(0,1)=1, f(1,0)=1, f(1,1)=0$.
+
+\subsection*{(a) Oracle lượng tử $U_f$}
+$U_f$ hoạt động trên 3 qubit (2 input, 1 output): $\ket{x, y, z} \to \ket{x, y, z \oplus (x \oplus y)}$.
+Đây chính là 2 cổng CNOT liên tiếp: $CNOT(x, z)$ và $CNOT(y, z)$.
+
+\subsection*{(b) Oracle pha $Z_f$}
+Oracle pha hoạt động: $Z_f\ket{x,y} = (-1)^{x \oplus y}\ket{x,y}$.
+Ta có thể thực hiện bằng cách kẹp $U_f$ giữa các cổng Hadamard trên qubit output (đặt ở trạng thái $\ket{-}$), hoặc đơn giản hơn với hàm XOR:
+$$ (-1)^{x \oplus y} = (-1)^x (-1)^y $$
+Vậy $Z_f = Z \otimes Z$ (áp dụng cổng Z lên cả qubit 1 và qubit 2).
+
+\subsection*{(c) Hoạt động trên $\ket{+}^{\otimes 2}$}
+Đầu vào $\ket{++} = \frac{1}{2}(\ket{00} + \ket{01} + \ket{10} + \ket{11})$.
+Áp dụng $Z_f = Z \otimes Z$:
+\begin{align*}
+    (Z \otimes Z)\ket{++} &= (Z\ket{+}) \otimes (Z\ket{+}) \\
+    &= \ket{-} \otimes \ket{-} = \ket{--}
+\end{align*}
+
+\section*{Câu 6: Thuật toán Deutsch-Jozsa}
+\textbf{Đề bài:}
+\begin{itemize}
+    \item $f_1$: $f(0,0)=1, f(0,1)=1, f(1,0)=1, f(1,1)=1$. $\Rightarrow$ Hàm hằng (Constant), $f(x)=1$.
+    \item $f_2$: $f(0,0)=0, f(0,1)=0, f(1,0)=1, f(1,1)=1$. $\Rightarrow$ Phụ thuộc vào bit đầu tiên $x_1$ (MSB). Số lượng output 0 và 1 bằng nhau (2 lần 0, 2 lần 1) $\Rightarrow$ Hàm cân bằng (Balanced).
+\end{itemize}
+
+\textbf{Kết quả thuật toán Deutsch-Jozsa:}
+\begin{itemize}
+    \item Với $f_1$ (Hằng): Trạng thái đo được chắc chắn là $\ket{00}$.
+    \item Với $f_2$ (Cân bằng): Trạng thái đo được chắc chắn khác $\ket{00}$ (cụ thể là $\ket{10}$ nếu $x_1$ là bit cao).
+\end{itemize}
+
+\begin{lstlisting}[language=Python, caption=Mã nguồn Qiskit cho Deutsch-Jozsa]
+from qiskit import QuantumCircuit, Aer, transpile, assemble
+from qiskit.visualization import plot_histogram
+
+def dj_oracle(case):
+    # Case 1: Constant (f1)
+    if case == 'constant':
+        oracle = QuantumCircuit(3)
+        # f(x) = 1 -> Flip target qubit
+        oracle.x(2) 
+        return oracle
+    # Case 2: Balanced (f2) -> f(x1, x0) = x1
+    if case == 'balanced':
+        oracle = QuantumCircuit(3)
+        # CNOT from x1 (qubit 1) to target (qubit 2)
+        oracle.cx(1, 2) 
+        return oracle
+
+def deutsch_jozsa_circuit(oracle):
+    n = 2
+    qc = QuantumCircuit(n+1, n)
+    # 1. Initialize
+    qc.x(n)
+    qc.h(range(n+1))
+    
+    # 2. Oracle
+    qc.append(oracle, range(n+1))
+    
+    # 3. Interference
+    qc.h(range(n))
+    
+    # 4. Measure
+    qc.measure(range(n), range(n))
+    return qc
+
+# Test for f1
+qc_f1 = deutsch_jozsa_circuit(dj_oracle('constant'))
+# Test for f2
+qc_f2 = deutsch_jozsa_circuit(dj_oracle('balanced'))
+\end{lstlisting}
+
+\end{document}
